@@ -27,7 +27,7 @@ th{color:var(--dim);font-weight:600}
 
 <section id="tr" lang="tr">
 <h1>Gizlilik Politikası</h1>
-<div class="meta">Unzombie · Lias Labs · Son güncelleme: 27 Kasım 2026 (reklamlar ve satın almalar)</div>
+<div class="meta">Unzombie · Lias Labs · Son güncelleme: 30 Kasım 2026 (Hafta Sonu Kapışması sıralaması, cihaz doğrulaması)</div>
 <p>Unzombie'de hesap yoktur ve dışarıdan bir analiz aracı kullanılmaz. Web sürümünde reklam ve satın alma yoktur; Android uygulamasında reklamlar Google AdMob ile gösterilir ve isteğe bağlı satın almalar Google Play üzerinden yapılır (aşağıda). Verini satmayız. Oyunun verileri telefonunda kalır (Android yedeklemen açıksa kendi Google hesabına da yedeklenir, aşağıya bak); sunucumuza yalnızca aşağıda anlatılan <b>dünya sıralaması</b> için sınırlı bilgi gider.</p>
 
 <h2>Cihazında saklananlar</h2>
@@ -48,6 +48,12 @@ th{color:var(--dim);font-weight:600}
 <li>Adının yanında görünen ülke bayrağı (iki harfli ülke kodu, Cloudflare'in bağlantıdan belirlediği; IP adresin okunmaz ve saklanmaz)</li>
 </ul>
 <p>Adın, bayrağın ve puanın sıralamada diğer oyunculara görünür. Hakaret içeren adlar engellenir. Kayıtlar <b>en fazla 90 gün</b> tutulur, sonra kendiliğinden silinir. Katılmak istemezsen oyunda <b>Durakladı menüsü › Dünya sıralamasına katıl</b> kutucuğunu kapat; o zaman hiçbir şey gönderilmez.</p>
+
+<h2>Hafta Sonu Kapışması sıralaması (Canlı Kapışma)</h2>
+<p>Hafta sonu Canlı Kapışma maçı oynarsan her maçtan sonra sunucumuza seçtiğin oyuncu adı, ülke kodu (Cloudflare'in bağlantıdan belirlediği; IP adresin okunmaz ve saklanmaz), kurulum numaran ve o haftanın puanı, galibiyet ve maç sayın gönderilir. Adın, bayrağın ve puanın haftanın sıralamasında diğer oyunculara görünür; haftanın ilk 10'una ödül verilir. Kayıtlar <b>en fazla 90 gün</b> tutulur.</p>
+
+<h2>Cihaz doğrulaması (Google Play Integrity, Android uygulaması)</h2>
+<p>Sıralamaları ve ödülleri hileye karşı korumak için Android uygulaması günde bir kez Google Play Integrity hizmetinden bir doğrulama ister ve sunucumuz bunu Google'a kontrol ettirir. Google, uygulamanın Google Play'den kurulup kurulmadığını ve cihazın değiştirilmemiş olup olmadığını söyler; sunucumuz yalnızca kurulum numaranı, günü ve "geçti / geçmedi" bilgisini <b>en fazla 3 gün</b> tutar. Ödül ve puan isteklerine de aynı doğrulama eklenir. Google bu hizmet için kendi bilgilerini işler (<a href="https://policies.google.com/privacy">Google Gizlilik Politikası</a>).</p>
 
 <h2>Kimliksiz ölçüm ve hata raporları</h2>
 <p>Oyunu iyileştirmek için oyun sunucumuza yalnızca <b>toplam sayılar</b> gönderir; kurulum numarası, ad ya da IP adresi bu kayıtlarda tutulmaz:</p>
@@ -92,6 +98,9 @@ th{color:var(--dim);font-weight:600}
 <tr><th>Veri</th><th>Talep edince</th><th>Saklama süresi</th></tr>
 <tr><td>Sıralama kaydı (ad, puan, iyileştirme, süre, tarih, ülke kodu, kurulum no)</td><td>Silinir</td><td>En fazla 90 gün</td></tr>
 <tr><td>Ödül kaydı (ilk 3'e girince antikor ödülü)</td><td>Silinir</td><td>En fazla 90 gün</td></tr>
+<tr><td>Hafta Sonu Kapışması kaydı (ad, ülke kodu, haftalık puan, galibiyet ve maç sayısı, kurulum no) ve haftalık ödül kaydı</td><td>Silinir</td><td>En fazla 90 gün</td></tr>
+<tr><td>Cihaz doğrulaması (kurulum no, gün, geçti / geçmedi)</td><td>Silinir</td><td>En fazla 3 gün</td></tr>
+<tr><td>Satın alma kaydı (Google Play satın alma kimliği, ürün, kurulum no)</td><td>Silinir (satın aldıkların Google Play hesabında kalır, yeniden yüklenebilir)</td><td>En fazla 2 yıl</td></tr>
 <tr><td>Davet kodu ve davet kaydı (iki kurulum no)</td><td>Silinir</td><td>En fazla 90 gün</td></tr>
 <tr><td>Şifa Timi üyeliği (ad, ülke kodu, tim, kazanılan bölüm ve haftalık iyileştirme sayısı, kurulum no)</td><td>Silinir (timden ayrılınca da)</td><td>Timde olduğun sürece; yardım kayıtları 3 gün, davetler 14 gün, tim kurma kaydı en fazla 90 gün</td></tr>
 <tr><td>Telefonundaki oyun verileri (ilerleme, ayarlar)</td><td>Uygulamayı silince ya da site verilerini temizleyince silinir</td><td>Sende kalır</td></tr>
@@ -101,7 +110,7 @@ th{color:var(--dim);font-weight:600}
 
 <section id="en" lang="en">
 <h1>Privacy Policy</h1>
-<div class="meta">Unzombie · Lias Labs · Last updated: 27 November 2026 (ads and purchases)</div>
+<div class="meta">Unzombie · Lias Labs · Last updated: 30 November 2026 (Weekend Showdown ranking, device check)</div>
 <p>Unzombie has no accounts and uses no third-party analytics tool. The web version has no ads and no purchases; the Android app shows ads through Google AdMob and offers optional purchases through Google Play (below). We do not sell your data. Your game data stays on your phone (and, if your Android backup is on, is also backed up to your own Google Account, see below); only the limited information for the <b>world ranking</b> described below is sent to our server.</p>
 
 <h2>Stored on your device</h2>
@@ -122,6 +131,12 @@ th{color:var(--dim);font-weight:600}
 <li>The country flag shown by your name (a two-letter country code that Cloudflare derives from the connection; your IP address is never read or stored)</li>
 </ul>
 <p>Your name, flag and score are visible to other players in the ranking. Offensive names are blocked. Records are kept for <b>at most 90 days</b> and then deleted automatically. If you don't want to take part, turn off <b>Pause menu › Join the world ranking</b> in the game; then nothing is sent.</p>
+
+<h2>Weekend Showdown ranking (Live Duel)</h2>
+<p>If you play Live Duel matches on a weekend, after each match our server receives the player name you chose, a country code (derived by Cloudflare from the connection; your IP address is never read or stored), your install number and that week's points, wins and matches. Your name, flag and points are visible to other players in the week's ranking; the week's top 10 win a prize. Records are kept for <b>at most 90 days</b>.</p>
+
+<h2>Device check (Google Play Integrity, Android app)</h2>
+<p>To protect the rankings and prizes from cheating, the Android app asks Google Play Integrity for a check once a day and our server has Google verify it. Google says whether the app was installed from Google Play and whether the device is unmodified; our server keeps only your install number, the day and a pass / fail flag for <b>at most 3 days</b>. Reward and score requests carry the same check. Google processes its own information for this service (<a href="https://policies.google.com/privacy">Google Privacy Policy</a>).</p>
 
 <h2>Anonymous measurement and error reports</h2>
 <p>To improve the game, it sends our server <b>totals only</b>; no install number, name or IP address is kept in these records:</p>
@@ -166,6 +181,9 @@ th{color:var(--dim);font-weight:600}
 <tr><th>Data</th><th>On request</th><th>Kept for</th></tr>
 <tr><td>Ranking entries (name, score, cures, time, date, country code, install no)</td><td>Deleted</td><td>At most 90 days</td></tr>
 <tr><td>Prize records (antibody prize for the daily top 3)</td><td>Deleted</td><td>At most 90 days</td></tr>
+<tr><td>Weekend Showdown entries (name, country code, weekly points, wins and matches, install no) and weekly prize records</td><td>Deleted</td><td>At most 90 days</td></tr>
+<tr><td>Device check (install no, day, pass / fail)</td><td>Deleted</td><td>At most 3 days</td></tr>
+<tr><td>Purchase records (Google Play purchase token, product, install no)</td><td>Deleted (your purchases stay on your Google Play account and can be restored)</td><td>At most 2 years</td></tr>
 <tr><td>Invite code and invite records (two install numbers)</td><td>Deleted</td><td>At most 90 days</td></tr>
 <tr><td>Cure Squad membership (name, country code, squad, levels won and weekly cures, install no)</td><td>Deleted (also when you leave)</td><td>While you are in a squad; help records 3 days, invites 14 days, squad creation record at most 90 days</td></tr>
 <tr><td>Game data on your phone (progress, settings)</td><td>Deleted when you uninstall the app or clear site data</td><td>Stays with you</td></tr>
