@@ -10,8 +10,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="apple-touch-icon" href="./ui/icon-192.png" />
   <title>Unzombie</title>
-  <script type="module" crossorigin src="./assets/index-C_Xf5b8b.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CfFn_5wF.css">
+  <script type="module" crossorigin src="./assets/index-DWkHe2lC.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-B1xdZSdT.css">
 </head>
 <body>
   <canvas id="game"></canvas>
@@ -133,13 +133,15 @@
       <button id="btn-share" class="wic hidden" aria-label="Paylaş" data-t-label><svg viewBox="0 0 24 24"><path d="M12 15V3 M7 8l5-5 5 5 M5 13v7h14v-7"/></svg></button>
     </div>
   </div>
+  <!-- owner, 2 Dec (A): the infected twin's face by the title, how close it was, the win streak at risk, then two equal
+       continues side by side - with serum, or with a rewarded ad - and under them play again and the map -->
   <div id="screen-over" class="screen hidden">
-    <h1 data-t>VİRÜS BULAŞTI!</h1>
+    <div class="ov-top"><span id="ov-face" class="ov-face" aria-hidden="true"><img alt=""></span><div class="ov-head"><h1 data-t>VİRÜS BULAŞTI!</h1><div id="ov-near"></div><div id="ov-streak"></div></div></div>
     <p id="over-stats"></p>
     <div id="over-goals" class="goals"></div>
-    <div class="row"><button id="btn-continue" data-t>Devam et</button><button id="btn-continue-ad" class="hidden"></button><button id="btn-retry" class="orange" data-t>Tekrar oyna</button></div>
+    <div class="row ov-opts"><button id="btn-continue"></button><button id="btn-continue-ad" class="hidden"></button></div>
     <button id="btn-retry-ad" class="hidden"></button>
-    <button id="btn-over-map" class="small" data-t>Harita</button>
+    <div class="row ov-low"><button id="btn-retry" class="orange" data-t>Tekrar oyna</button><button id="btn-over-map" class="small" data-t>Harita</button></div>
   </div>
   <!-- owner, 28 Nov: "the settings and the Pause options like Blackhole's": a card with one option per line (resume, music, sounds,
        more settings, shop, restart, map); the rest of the settings in their own card (a switch per line) -->
