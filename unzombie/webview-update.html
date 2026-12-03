@@ -1,0 +1,50 @@
+<!doctype html>
+<!-- Shown by Capacitor instead of the game when the phone's Android System WebView is older than
+     capacitor.config.json > android.minWebViewVersion (server.errorPath). The game's graphics need a newer one;
+     Google Play updates it for free. Self-contained: the game's scripts never ran here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unzombie</title>
+<style>
+  @font-face { font-family: 'Lilita One'; src: url(./fonts/lilita.woff2) format('woff2'); }
+  html, body { margin: 0; height: 100%; background: #0b0f1a; color: #fff3d6; font-family: system-ui, sans-serif; }
+  body { display: flex; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box; }
+  .card { max-width: 440px; width: 100%; text-align: center; background: #1a0c2a; border: 3px solid #7be04a; border-radius: 18px; padding: 22px 18px; box-shadow: 0 0 24px rgba(123, 224, 74, .25); }
+  h1 { font: 400 30px 'Lilita One', system-ui; margin: 0 0 10px; color: #7be04a; letter-spacing: .02em; }
+  p { margin: 8px 0; font-size: 16px; line-height: 1.35; }
+  a.btn { display: inline-block; margin-top: 14px; padding: 12px 26px; border-radius: 14px; background: linear-gradient(#ffe07a, #f5b82e); color: #1a0c2a; font: 400 20px 'Lilita One', system-ui; text-decoration: none; border: 3px solid #1a0c2a; box-shadow: 0 3px 0 #6a4a0b; }
+  [dir="rtl"] .card { direction: rtl; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>UNZOMBIE</h1>
+  <p id="t1"></p>
+  <p id="t2"></p>
+  <a class="btn" id="go" href="https://play.google.com/store/apps/details?id=com.google.android.webview"></a>
+</div>
+<script>
+  var L = {
+    tr: ['Oyunu açmak için telefonunun bir güncellemeye ihtiyacı var.', "Güncelle'ye dokun, Google Play'de güncelle, sonra oyunu yeniden aç.", 'Güncelle'],
+    en: ['Your phone needs an update to run the game.', 'Tap Update, update it on Google Play, then open the game again.', 'Update'],
+    de: ['Dein Handy braucht ein Update, damit das Spiel läuft.', 'Tippe auf Aktualisieren, aktualisiere bei Google Play und öffne das Spiel erneut.', 'Aktualisieren'],
+    es: ['Tu teléfono necesita una actualización para poder jugar.', 'Toca Actualizar, actualiza en Google Play y vuelve a abrir el juego.', 'Actualizar'],
+    fr: ["Ton téléphone a besoin d'une mise à jour pour lancer le jeu.", 'Touche Mettre à jour, mets à jour sur Google Play, puis rouvre le jeu.', 'Mettre à jour'],
+    pt: ['Seu celular precisa de uma atualização para rodar o jogo.', 'Toque em Atualizar, atualize no Google Play e abra o jogo de novo.', 'Atualizar'],
+    id: ['Ponselmu perlu pembaruan agar game bisa berjalan.', 'Ketuk Perbarui, perbarui di Google Play, lalu buka game lagi.', 'Perbarui'],
+    ja: ['ゲームを動かすには、スマホの更新が必要です。', '「更新する」をタップして Google Play で更新し、もう一度ゲームを開いてください。', '更新する'],
+    ru: ['Чтобы игра работала, телефону нужно обновление.', 'Нажмите «Обновить», обновите в Google Play и снова откройте игру.', 'Обновить'],
+    ar: ['يحتاج هاتفك إلى تحديث لتشغيل اللعبة.', 'اضغط تحديث، وحدّثه من Google Play، ثم افتح اللعبة مرة أخرى.', 'تحديث']
+  };
+  var saved = null; try { saved = localStorage.getItem('unzombie.lang'); } catch (e) {}
+  var code = (saved || navigator.language || 'en').slice(0, 2).toLowerCase(), t = L[code] || L.en;
+  document.documentElement.lang = L[code] ? code : 'en';
+  if (code === 'ar') document.documentElement.dir = 'rtl';
+  document.getElementById('t1').textContent = t[0];
+  document.getElementById('t2').textContent = t[1];
+  document.getElementById('go').textContent = t[2];
+</script>
+</body>
+</html>
