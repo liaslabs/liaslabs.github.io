@@ -16,19 +16,19 @@
     <meta property="og:image" content="https://liaslabs.github.io/cloudflip/icon-512.png" />
     <meta property="og:type" content="website" />
     <script>
-      // Preview build: its own save, started from a copy of the test site's save, with every world
-      // finished so the Nightmare tab can be tried; playing here never touches the main save.
-      try {
-        if (!localStorage.getItem('sfr_save_onizleme')) {
-          var s = JSON.parse(localStorage.getItem('sfr_save_v2') || 'null');
-          if (s && typeof s === 'object') {
-            s.worldsDone = Math.max(s.worldsDone || 0, 8);
-            localStorage.setItem('sfr_save_onizleme', JSON.stringify(s));
-          }
-        }
-      } catch (e) {}
-    </script>
-    <script type="module" crossorigin src="./assets/index-BK_a503o.js"></script>
+  // Preview build: its own save, started from a copy of the test site's save, with every world
+  // finished so the Nightmare tab can be tried; playing here never touches the main save.
+  try {
+    if (!localStorage.getItem('sfr_save_onizleme')) {
+      var s = JSON.parse(localStorage.getItem('sfr_save_v2') || 'null');
+      if (s && typeof s === 'object') {
+        s.worldsDone = Math.max(s.worldsDone || 0, 8);
+        localStorage.setItem('sfr_save_onizleme', JSON.stringify(s));
+      }
+    }
+  } catch (e) {}
+</script>
+<script type="module" crossorigin src="./assets/index-DL1B7QnW.js"></script>
   </head>
   <body>
     <div id="app"><div id="stage"></div></div>
