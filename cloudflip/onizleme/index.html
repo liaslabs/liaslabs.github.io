@@ -9,11 +9,13 @@
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" href="./icon-192.png" />
     <link rel="apple-touch-icon" href="./icon-192.png" />
+    <link rel="preload" as="image" href="./splash-stand.webp" />
+    <link rel="preload" as="image" href="./splash-tuck.webp" />
     <title>Cloudflip · önizleme</title>
     <meta name="description" content="Flip, climb and race the Daily Climb: a 3D sky obby parkour game in your browser." />
     <meta property="og:title" content="Cloudflip: Sky Obby Parkour" />
     <meta property="og:description" content="Can you beat my time? Same course for everyone today." />
-    <meta property="og:image" content="https://liaslabs.github.io/cloudflip/og-card.jpg" />
+    <meta property="og:image" content="https://liaslabs.github.io/cloudflip/og-card.jpg?v=2" />
     <meta property="og:image:width" content="1024" />
     <meta property="og:image:height" content="500" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -30,8 +32,20 @@
       #boot .cl::before { width: 50%; height: 150%; left: 15%; top: -70%; }
       #boot .cl::after { width: 40%; height: 120%; left: 48%; top: -50%; }
       @keyframes bdrift { from { transform: translateX(-30vw); } to { transform: translateX(130vw); } }
-      #boot .ic { width: 104px; height: 104px; border-radius: 26px; border: 5px solid #fff; box-shadow: 0 6px 0 #1b2350, 0 12px 26px rgba(0,0,0,.3); background: #8fd8ff url('./icon-192.png') center / cover; animation: bflip 2.4s ease-in-out infinite; }
-      @keyframes bflip { 0%, 55%, 100% { transform: translateY(0) rotate(0); } 68% { transform: translateY(-26px) rotate(-180deg); } 80% { transform: translateY(0) rotate(-360deg) scale(1.08, .92); } 88% { transform: rotate(-360deg); } }
+      /* Aria herself: stands, crouches, a backflip in a tuck, lands (two pictures, swapped by opacity) */
+      #boot .hero { position: relative; width: 150px; height: 150px; margin-bottom: -8px; }
+      #boot .hero::after { content: ''; position: absolute; left: 30%; right: 30%; bottom: -4px; height: 10px; border-radius: 50%; background: rgba(27,35,80,.3); animation: bshade 2.4s ease-in-out infinite; }
+      #boot .sp { position: absolute; inset: 0; animation: bhop 2.4s ease-in-out infinite; }
+      #boot .sp i { position: absolute; inset: 0; background: center / contain no-repeat; }
+      #boot .sp .s { background-image: url('./splash-stand.webp'); animation: bstand 2.4s linear infinite; }
+      #boot .sp .t { background-image: url('./splash-tuck.webp'); opacity: 0; animation: btuck 2.4s linear infinite; }
+      @keyframes bhop { 0%, 44% { transform: translateY(0) rotate(0) scale(1); } 90%, 100% { transform: translateY(0) rotate(-360deg) scale(1); } 52% { transform: translateY(4px) rotate(0) scale(1.08, .9); }
+        58% { transform: translateY(-14px) rotate(0) scale(.96, 1.06); } 68% { transform: translateY(-40px) rotate(-180deg); } 79% { transform: translateY(-6px) rotate(-345deg); }
+        82% { transform: translateY(4px) rotate(-360deg) scale(1.1, .9); } }
+      @keyframes bstand { 0%, 59.9%, 80.1%, 100% { opacity: 1; } 60%, 80% { opacity: 0; } }
+      @keyframes btuck { 0%, 59.9%, 80.1%, 100% { opacity: 0; } 60%, 80% { opacity: 1; } }
+      @keyframes bshade { 0%, 44%, 92%, 100% { transform: scaleX(1); opacity: 1; } 68% { transform: scaleX(.55); opacity: .5; } }
+      @media (prefers-reduced-motion: reduce) { #boot .sp, #boot .sp i, #boot .hero::after { animation: none; } }
       #boot .lg { display: flex; align-items: baseline; gap: 10px; transform: rotate(-4deg); }
       #boot .lg b { font-weight: 400; font-size: 64px; line-height: 1; -webkit-text-stroke: 9px #1b2350; paint-order: stroke fill; text-shadow: 0 5px 0 #0b1238; }
       #boot .lg .f { color: #ffc21a; font-size: 78px; }
@@ -42,7 +56,7 @@
       #boot .late button { border: 4px solid #fff; border-radius: 16px; padding: 6px 22px; font: 900 20px system-ui, sans-serif; color: #fff; background: linear-gradient(#3fe07a, #1fa85a); box-shadow: 0 5px 0 #137a3f; cursor: pointer; }
       #boot.stuck .late { display: flex; }
       #boot.stuck .bar { display: none; }
-      @media (max-height: 340px) { #boot { gap: 10px; } #boot .ic { width: 72px; height: 72px; border-radius: 18px; } #boot .lg b { font-size: 46px; } #boot .lg .f { font-size: 56px; } }
+      @media (max-height: 340px) { #boot { gap: 10px; } #boot .hero { width: 96px; height: 96px; } #boot .lg b { font-size: 46px; } #boot .lg .f { font-size: 56px; } }
     </style>
         <script>
   // Preview build: its own save, started from a copy of the test site's save, with every world
@@ -57,13 +71,13 @@
     }
   } catch (e) {}
 </script>
-    <script type="module" crossorigin src="./assets/index-DuxK8CcV.js"></script>
+    <script type="module" crossorigin src="./assets/index-OOYC2HK_.js"></script>
   </head>
   <body>
     <div id="boot">
       <i class="cl" style="width: 110px; height: 32px; top: 7%; animation-delay: -3s"></i>
       <i class="cl" style="width: 84px; height: 26px; top: 88%; animation-delay: -8s; animation-duration: 13s"></i>
-      <div class="ic"></div>
+      <div class="hero"><div class="sp"><i class="s"></i><i class="t"></i></div></div>
       <div class="lg" aria-label="Cloudflip"><b>CLOUD</b><b class="f">FLIP</b></div>
       <div class="bar"><i></i></div>
       <div class="late"><span></span><button type="button"></button></div>
