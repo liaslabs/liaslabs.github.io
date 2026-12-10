@@ -9,18 +9,91 @@
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" href="./icon-192.png" />
     <link rel="apple-touch-icon" href="./icon-192.png" />
+    <link rel="preload" as="image" href="./splash-stand.webp" />
+    <link rel="preload" as="image" href="./splash-tuck.webp" />
     <title>Cloudflip: Sky Obby Parkour</title>
     <meta name="description" content="Flip, climb and race the Daily Climb: a 3D sky obby parkour game in your browser." />
     <meta property="og:title" content="Cloudflip: Sky Obby Parkour" />
     <meta property="og:description" content="Can you beat my time? Same course for everyone today." />
-    <meta property="og:image" content="https://liaslabs.github.io/cloudflip/og-card.jpg" />
+    <meta property="og:image" content="https://liaslabs.github.io/cloudflip/og-card.jpg?v=2" />
     <meta property="og:image:width" content="1024" />
     <meta property="og:image:height" content="500" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta property="og:type" content="website" />
-    <script type="module" crossorigin src="./assets/index-B2BsnRcl.js"></script>
+    <!-- The start screen: plain HTML so it shows at once; its animations run off the main thread, so it keeps
+         moving while the game builds. The game fades it out after its first picture (src/splash.ts). -->
+    <style>
+      @font-face { font-family: 'CF Logo'; src: url('./assets/lilita-one-latin-87r-Z-Re.woff2') format('woff2'); font-display: swap; }
+      #boot { position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; overflow: hidden;
+        background: radial-gradient(120% 90% at 50% 30%, #8fd8ff 0%, #4aa6ff 55%, #2f6bff 100%); color: #fff; font-family: 'CF Logo', system-ui, sans-serif; transition: opacity .35s; -webkit-user-select: none; user-select: none; }
+      #boot.done { opacity: 0; pointer-events: none; }
+      #boot .cl { position: absolute; left: 0; background: #fff; border-radius: 50px; opacity: .5; animation: bdrift 10s linear infinite; }
+      #boot .cl::before, #boot .cl::after { content: ''; position: absolute; background: #fff; border-radius: 50%; }
+      #boot .cl::before { width: 50%; height: 150%; left: 15%; top: -70%; }
+      #boot .cl::after { width: 40%; height: 120%; left: 48%; top: -50%; }
+      @keyframes bdrift { from { transform: translateX(-30vw); } to { transform: translateX(130vw); } }
+      /* Aria herself: stands, crouches, a backflip in a tuck, lands (two pictures, swapped by opacity) */
+      #boot .hero { position: relative; width: 150px; height: 150px; margin-bottom: -8px; }
+      #boot .hero::after { content: ''; position: absolute; left: 30%; right: 30%; bottom: -4px; height: 10px; border-radius: 50%; background: rgba(27,35,80,.3); animation: bshade 2.4s ease-in-out infinite; }
+      #boot .sp { position: absolute; inset: 0; animation: bhop 2.4s ease-in-out infinite; }
+      #boot .sp i { position: absolute; inset: 0; background: center / contain no-repeat; }
+      #boot .sp .s { background-image: url('./splash-stand.webp'); animation: bstand 2.4s linear infinite; }
+      #boot .sp .t { background-image: url('./splash-tuck.webp'); opacity: 0; animation: btuck 2.4s linear infinite; }
+      @keyframes bhop { 0%, 44% { transform: translateY(0) rotate(0) scale(1); } 90%, 100% { transform: translateY(0) rotate(-360deg) scale(1); } 52% { transform: translateY(4px) rotate(0) scale(1.08, .9); }
+        58% { transform: translateY(-14px) rotate(0) scale(.96, 1.06); } 68% { transform: translateY(-40px) rotate(-180deg); } 79% { transform: translateY(-6px) rotate(-345deg); }
+        82% { transform: translateY(4px) rotate(-360deg) scale(1.1, .9); } }
+      @keyframes bstand { 0%, 59.9%, 80.1%, 100% { opacity: 1; } 60%, 80% { opacity: 0; } }
+      @keyframes btuck { 0%, 59.9%, 80.1%, 100% { opacity: 0; } 60%, 80% { opacity: 1; } }
+      @keyframes bshade { 0%, 44%, 92%, 100% { transform: scaleX(1); opacity: 1; } 68% { transform: scaleX(.55); opacity: .5; } }
+      @media (prefers-reduced-motion: reduce) { #boot .sp, #boot .sp i, #boot .hero::after { animation: none; } }
+      #boot .lg { display: flex; align-items: baseline; gap: 10px; transform: rotate(-4deg); }
+      #boot .lg b { font-weight: 400; font-size: 64px; line-height: 1; -webkit-text-stroke: 9px #1b2350; paint-order: stroke fill; text-shadow: 0 5px 0 #0b1238; }
+      #boot .lg .f { color: #ffc21a; font-size: 78px; }
+      #boot .bar { width: 150px; height: 10px; border-radius: 6px; background: rgba(27,35,80,.35); overflow: hidden; }
+      #boot .bar i { display: block; width: 40%; height: 100%; border-radius: 6px; background: #fff; animation: bslide 1.1s ease-in-out infinite; }
+      @keyframes bslide { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+      #boot .late { display: none; flex-direction: column; align-items: center; gap: 10px; font: 800 16px system-ui, sans-serif; text-align: center; padding: 0 20px; text-shadow: 0 2px 0 rgba(11,18,56,.5); }
+      #boot .late button { border: 4px solid #fff; border-radius: 16px; padding: 6px 22px; font: 900 20px system-ui, sans-serif; color: #fff; background: linear-gradient(#3fe07a, #1fa85a); box-shadow: 0 5px 0 #137a3f; cursor: pointer; }
+      #boot.stuck .late { display: flex; }
+      #boot.stuck .bar { display: none; }
+      @media (max-height: 340px) { #boot { gap: 10px; } #boot .hero { width: 96px; height: 96px; } #boot .lg b { font-size: 46px; } #boot .lg .f { font-size: 56px; } }
+    </style>
+    <script type="module" crossorigin src="./assets/index-Dkrf0kAa.js"></script>
   </head>
   <body>
+    <div id="boot">
+      <i class="cl" style="width: 110px; height: 32px; top: 7%; animation-delay: -3s"></i>
+      <i class="cl" style="width: 84px; height: 26px; top: 88%; animation-delay: -8s; animation-duration: 13s"></i>
+      <div class="hero"><div class="sp"><i class="s"></i><i class="t"></i></div></div>
+      <div class="lg" aria-label="Cloudflip"><b>CLOUD</b><b class="f">FLIP</b></div>
+      <div class="bar"><i></i></div>
+      <div class="late"><span></span><button type="button"></button></div>
+    </div>
     <div id="app"><div id="stage"></div></div>
+    <script>
+      // Still on the start screen after a while, or a game file did not load: offer a reload.
+      (function () {
+        var T = {
+          tr: ['Yükleme uzun sürüyor.', 'Yeniden yükle'], en: ['This is taking a while.', 'Reload'],
+          de: ['Das Laden dauert lange.', 'Neu laden'], es: ['La carga está tardando.', 'Recargar'],
+          fr: ['Le chargement est long.', 'Recharger'], pt: ['O carregamento está demorando.', 'Recarregar'],
+          id: ['Memuat agak lama.', 'Muat ulang'], ja: ['読み込みに時間がかかっています。', '再読み込み'],
+          ru: ['Загрузка идёт долго.', 'Обновить'], ar: ['التحميل يستغرق وقتًا.', 'إعادة التحميل']
+        };
+        var pick = function (c) { c = String(c || '').toLowerCase().slice(0, 2); return T[c] ? c : null; };
+        var l = pick(new URLSearchParams(location.search).get('lang'));
+        try { l = l || pick(localStorage.getItem('sfr_lang')); } catch (e) {}
+        var nav = (navigator.languages || []).concat(navigator.language);
+        for (var i = 0; !l && i < nav.length; i++) l = pick(nav[i]);
+        var w = T[l || 'en'], b = document.getElementById('boot');
+        b.querySelector('.late span').textContent = w[0];
+        var btn = b.querySelector('.late button');
+        btn.textContent = w[1];
+        btn.onclick = function () { location.reload(); };
+        var stuck = function () { b.classList.add('stuck'); };
+        window.__bootLate = setTimeout(stuck, 25000);
+        window.addEventListener('error', function (e) { var t = e.target; if (t && (t.tagName === 'SCRIPT' || t.tagName === 'LINK')) stuck(); }, true);
+      })();
+    </script>
   </body>
 </html>
