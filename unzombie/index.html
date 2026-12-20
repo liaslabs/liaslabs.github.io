@@ -10,18 +10,18 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="apple-touch-icon" href="./ui/icon-192.png" />
   <title>Unzombie</title>
-  <script type="module" crossorigin src="./assets/index-CNlkP7wB.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BXfeiHZc.css">
+  <script type="module" crossorigin src="./assets/index-B3ddMF-s.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BBmPH7NH.css">
 </head>
 <body>
   <canvas id="game"></canvas>
   <div id="hud">
     <div class="pill" id="hud-wave-pill"><span id="hud-wave">Akın 1</span></div>
-    <div class="pill" id="hud-prog"><img src="./ui/cured.png" alt="" /><span class="pg"><span id="hud-saved">0</span><span class="prog-bar"><span id="prog-fill"></span></span></span></div>
+    <div class="pill" id="hud-prog"><img src="./ui/cured.webp" alt="" /><span class="pg"><span id="hud-saved">0</span><span class="prog-bar"><span id="prog-fill"></span></span></span></div>
     <div class="pill" id="hud-score-pill"><svg class="sc-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8z" fill="#ffd84a" stroke="#1a0c2a" stroke-width="2" stroke-linejoin="round"/></svg><small class="sc-l" data-t>PUAN</small><span id="hud-score">0</span><small id="hud-target"></small><i id="hud-sbar"><b></b></i></div>
     <div class="pill" id="hud-ammo" aria-label="Şırınga" data-t-label></div>
     <div class="pill hidden" id="hud-bar" aria-label="Barikat" data-t-label><svg class="bar-ic" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="18" width="26" height="8" rx="2" fill="#b07a44" stroke="#1a0c2a" stroke-width="2"/><rect x="3" y="18" width="26" height="3" rx="1.5" fill="#d29a5c"/><rect x="5" y="8" width="22" height="8" rx="2" fill="#c98b50" stroke="#1a0c2a" stroke-width="2"/><rect x="5" y="8" width="22" height="3" rx="1.5" fill="#e6ac6c"/><path d="M8 8v18M24 8v18" stroke="#1a0c2a" stroke-width="2.2"/><circle cx="16" cy="22" r="1.6" fill="#1a0c2a"/><circle cx="16" cy="12" r="1.6" fill="#1a0c2a"/></svg><span class="tower-bar"><span id="bar-fill"></span></span><b id="bar-pct"></b></div>
-    <div class="pill" id="hud-fence"><span class="inf-face"><img id="inf-face" src="./ui/lydia-avatar.png" alt="" /></span><span class="tower-bar"><span id="tower-fill"></span></span><b id="inf-pct"></b></div>
+    <div class="pill" id="hud-fence"><span class="inf-face"><img id="inf-face" src="./ui/lydia-avatar.webp" alt="" /></span><span class="tower-bar"><span id="tower-fill"></span></span><b id="inf-pct"></b></div>
   </div>
   <button id="btn-pause" aria-label="Durdur" data-t-label><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1.5" fill="#fff"/><rect x="14" y="4" width="5" height="16" rx="1.5" fill="#fff"/></svg></button>
   <div id="struggle" class="hidden">
@@ -35,16 +35,16 @@
   <div id="weather" aria-hidden="true"></div>
   <div id="freeze-flash" aria-hidden="true"></div>
   <div id="tools">
-  <button id="btn-gas" aria-label="Antivirüs gaz bombası" data-t-label><img class="pic" src="./ui/gas.png" alt="" /><span id="gas-cd"></span></button>
-  <button id="btn-rapid" aria-label="Seri fırlatıcı" data-t-label><img class="pic" src="./ui/rapid.png" alt="" /><svg class="mag" viewBox="0 0 80 80" aria-hidden="true"><circle class="bg" cx="40" cy="40" r="36"/><circle class="fill" cx="40" cy="40" r="36"/></svg></button>
-  <button id="btn-bottle" aria-label="Antivirüs şişesi" data-t-label><img class="pic" src="./ui/bottle.png" alt="" /><b>0</b></button>
+  <button id="btn-gas" aria-label="Antivirüs gaz bombası" data-t-label><img class="pic" src="./ui/gas.webp" alt="" /><span id="gas-cd"></span></button>
+  <button id="btn-rapid" aria-label="Seri fırlatıcı" data-t-label><img class="pic" src="./ui/rapid.webp" alt="" /><svg class="mag" viewBox="0 0 80 80" aria-hidden="true"><circle class="bg" cx="40" cy="40" r="36"/><circle class="fill" cx="40" cy="40" r="36"/></svg></button>
+  <button id="btn-bottle" aria-label="Antivirüs şişesi" data-t-label><img class="pic" src="./ui/bottle.webp" alt="" /><b>0</b></button>
   <button id="btn-freeze" aria-label="Buz silahı" data-t-label><i class="ico"></i><span class="cd"></span><b>0</b></button>
   <button id="btn-lock" aria-label="Güdümlü şırınga" data-t-label><span class="ic"></span><b></b></button>
-  <button id="btn-inf" aria-label="Sonsuz şarjör" data-t-label><img class="pic" src="./ui/mag.png" alt="" /><i class="infmark">∞</i><b>0</b></button>
-  <button id="btn-gold" aria-label="Altın Şırınga" data-t-label><img class="pic" src="./ui/gold.png" alt="" /><b>0</b></button>
+  <button id="btn-inf" aria-label="Sonsuz şarjör" data-t-label><img class="pic" src="./ui/mag.webp" alt="" /><i class="infmark">∞</i><b>0</b></button>
+  <button id="btn-gold" aria-label="Altın Şırınga" data-t-label><img class="pic" src="./ui/gold.webp" alt="" /><b>0</b></button>
   <button id="btn-rain" aria-label="Antivirüs yağmuru" data-t-label><i class="ico"></i><b>0</b></button>
-  <button id="btn-air" aria-label="Hava desteği" data-t-label><img class="heli" src="./ui/heli.png" alt="" /><b>0</b></button>
-  <button id="btn-vaccine" aria-label="Bağışıklık aşısı" data-t-label><img class="pic" src="./ui/vaccine.png" alt="" /><b>0</b></button>
+  <button id="btn-air" aria-label="Hava desteği" data-t-label><img class="heli" src="./ui/heli.webp" alt="" /><b>0</b></button>
+  <button id="btn-vaccine" aria-label="Bağışıklık aşısı" data-t-label><img class="pic" src="./ui/vaccine.webp" alt="" /><b>0</b></button>
   <button id="btn-repair" aria-label="Panzehir kiti" data-t-label><i class="ico"></i><b>0</b></button>
   </div>
   <svg id="pull" aria-hidden="true"><circle id="pull-ring" r="34" /><circle id="pull-arc" r="34" /><line id="pull-line" /><circle id="pull-dot" r="9" /></svg>
@@ -52,12 +52,12 @@
   <div id="speech" class="hidden"><b></b><span></span></div>
   <div id="story" class="hidden" role="dialog"><div class="scene"></div><div class="scene b"></div><div class="wipe"></div><div class="motes"></div><div class="flash"></div><div class="box"><div class="stage"><div class="spot"></div><div class="figs"></div></div><div class="chap"></div><h3></h3><p></p><div class="dots"></div><div class="row"><button class="skip small orange" data-t>Geç</button><button class="next"></button></div></div></div>
   <div id="pick" class="hidden" role="dialog"><h3 data-t>Bir güç seç</h3><div class="cards"></div></div>
-  <div id="radio" class="hidden" aria-live="polite"><div class="face"><img src="./ui/aria-face.png" alt="" /><i class="walkie"><svg viewBox="0 0 40 64" aria-hidden="true"><path d="M26 2v14" stroke="#1a0c2a" stroke-width="5" stroke-linecap="round"/><path d="M26 2v14" stroke="#4a5262" stroke-width="2.5" stroke-linecap="round"/><rect x="6" y="14" width="28" height="46" rx="7" fill="#ffb02e" stroke="#1a0c2a" stroke-width="3.5"/><rect x="11" y="20" width="18" height="12" rx="2" fill="#9ff2ff" stroke="#1a0c2a" stroke-width="2.5"/><path d="M12 40h16M12 46h16M12 52h16" stroke="#1a0c2a" stroke-width="2.5" stroke-linecap="round"/></svg></i><i class="waves"></i></div><div class="txt"><b>Aria (telsiz)</b><span></span></div></div>
+  <div id="radio" class="hidden" aria-live="polite"><div class="face"><img src="./ui/aria-face.webp" alt="" /><i class="walkie"><svg viewBox="0 0 40 64" aria-hidden="true"><path d="M26 2v14" stroke="#1a0c2a" stroke-width="5" stroke-linecap="round"/><path d="M26 2v14" stroke="#4a5262" stroke-width="2.5" stroke-linecap="round"/><rect x="6" y="14" width="28" height="46" rx="7" fill="#ffb02e" stroke="#1a0c2a" stroke-width="3.5"/><rect x="11" y="20" width="18" height="12" rx="2" fill="#9ff2ff" stroke="#1a0c2a" stroke-width="2.5"/><path d="M12 40h16M12 46h16M12 52h16" stroke="#1a0c2a" stroke-width="2.5" stroke-linecap="round"/></svg></i><i class="waves"></i></div><div class="txt"><b>Aria (telsiz)</b><span></span></div></div>
   <div id="banner"></div>
   <div id="combo"></div>
   <div id="hint" class="hidden"><div class="finger"></div><span data-t>Geri çek, bırak!</span></div>
   <div id="screen-start" class="screen">
-    <img class="logo" src="./ui/logo.png" alt="UNZOMBIE" />
+    <img class="logo" src="./ui/logo.webp" alt="UNZOMBIE" />
     <p class="sub" data-t>Öldürme. İyileştir.</p>
     <p data-t>Parmağını geriye sürükle, bırak: panzehir şırıngası fırlar.<br />Zombiler kuleye tırmanmadan onları insana döndür.</p>
     <button id="btn-start" data-t>Başla</button>
@@ -65,7 +65,7 @@
   </div>
   <div id="screen-map" class="screen hidden">
     <!-- owner, 7 Nov: one big "play" button in the middle; Lab and the extra modes as icons top right; stocks top left -->
-    <div class="map-stocks"><span class="stock"><img src="./ui/serum.png" alt="" /><b id="serum">0</b></span><span class="stock" id="stock-vac"><i class="ico"></i><b id="vac-n">0</b></span><span class="stock" id="stock-gem"><i class="ico"></i><b id="gem-n">0</b></span><span class="stock" id="stock-ice"><i class="ico"></i><b id="ice-n">0</b></span><span class="stock" id="stock-air"><i class="ico"><img class="heli" src="./ui/heli.png" alt="" /></i><b id="air-n">0</b></span></div>
+    <div class="map-stocks"><span class="stock"><img src="./ui/serum.webp" alt="" /><b id="serum">0</b></span><span class="stock" id="stock-vac"><i class="ico"></i><b id="vac-n">0</b></span><span class="stock" id="stock-gem"><i class="ico"></i><b id="gem-n">0</b></span><span class="stock" id="stock-ice"><i class="ico"></i><b id="ice-n">0</b></span><span class="stock" id="stock-air"><i class="ico"><img class="heli" src="./ui/heli.webp" alt="" /></i><b id="air-n">0</b></span></div>
     <div class="map-icons">
       <button id="btn-season" class="icon-btn season-btn hidden"><i class="ico"></i><small></small><em class="tierN">0</em><span class="sbar"><i></i></span></button>
       <button id="btn-daily" class="icon-btn"><i class="ico"></i><small data-t>Günün Salgını</small></button>
@@ -94,7 +94,7 @@
   <div id="screen-lab" class="screen hidden">
     <div class="lab-deco" aria-hidden="true"><i class="flask f1"></i><i class="flask f2"></i><i class="flask f3"></i><i class="bub b1"></i><i class="bub b2"></i><i class="bub b3"></i><i class="bub b4"></i></div>
     <button id="btn-lab-x" class="back-x" aria-label="Geri" data-t-label><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <div class="map-stocks"><span class="stock"><img src="./ui/serum.png" alt="" /><b id="serum-lab">0</b></span><span class="stock"><i class="ico gem-ico"></i><b id="gem-lab">0</b></span></div>
+    <div class="map-stocks"><span class="stock"><img src="./ui/serum.webp" alt="" /><b id="serum-lab">0</b></span><span class="stock"><i class="ico gem-ico"></i><b id="gem-lab">0</b></span></div>
     <h2 class="lab-title"><span data-t>Laboratuvar</span></h2>
     <div id="upgrades" class="upgrades"></div>
     <h3 data-t>Gardırop</h3>
@@ -112,7 +112,7 @@
     <div id="gem-shop" class="gem-shop"></div>
     <h3 data-t>Kamp</h3>
     <div id="camp" class="camp"></div>
-    <p class="album"><img src="./ui/cured.png" alt="" /> <span data-t>Kurtarılanlar albümü:</span> <span id="rescued"></span></p>
+    <p class="album"><img src="./ui/cured.webp" alt="" /> <span data-t>Kurtarılanlar albümü:</span> <span id="rescued"></span></p>
     <div id="album-pages" class="album-pages"></div>
     <button id="btn-lab-back" class="small" data-t>Haritaya dön</button>
   </div>
