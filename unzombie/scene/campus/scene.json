@@ -49,7 +49,7 @@
  "spawnX": 12.5,
  "props": [
   {
-   "file": "props/barrier.png",
+   "file": "props/barrier.webp",
    "w": 2.8518518518518516,
    "strips": 33,
    "xL": -2.8074074074074074,
@@ -61,7 +61,7 @@
    ]
   },
   {
-   "file": "props/bricks.png",
+   "file": "props/bricks.webp",
    "x": 1.1555555555555554,
    "z": -0.3541666666666667,
    "w": 2.2962962962962963
@@ -81,7 +81,7 @@
  },
  "overlays": [],
  "fx": {
-  "skyMask": "sky_mask.png",
+  "skyMask": "sky_mask.webp",
   "smoke": [
    [
     1876,
@@ -149,8 +149,8 @@
     ],
     "lamps": [],
     "props": {
-     "props/barrier.png": "props/barrier_snow.png",
-     "props/bricks.png": "props/bricks_snow.png"
+     "props/barrier.webp": "props/barrier_snow.webp",
+     "props/bricks.webp": "props/bricks_snow.webp"
     }
    },
    "spring": {
@@ -179,8 +179,8 @@
      ]
     ],
     "props": {
-     "props/barrier.png": "props/barrier_spring.png",
-     "props/bricks.png": "props/bricks_spring.png"
+     "props/barrier.webp": "props/barrier_spring.webp",
+     "props/bricks.webp": "props/bricks_spring.webp"
     }
    },
    "summer": {
@@ -209,8 +209,8 @@
      ]
     ],
     "props": {
-     "props/barrier.png": "props/barrier_summer.png",
-     "props/bricks.png": "props/bricks_summer.png"
+     "props/barrier.webp": "props/barrier_summer.webp",
+     "props/bricks.webp": "props/bricks_summer.webp"
     }
    }
   }
