@@ -1,1 +1,1 @@
-2026-12-25 16:48 UTC preview ?dugme=1 stays at the bottom in full screen (v3) b9868cc
+2026-12-25 17:32 UTC buttons near the left edge, change-the-syringe call d21f861
