@@ -1,1 +1,1 @@
-2026-12-25 14:54 UTC previews ?dugme=1 ?dugme=2 ?egil=1 05365b5
+2026-12-25 16:29 UTC preview ?dugme=1 keeps its place in full screen 00be0ca
