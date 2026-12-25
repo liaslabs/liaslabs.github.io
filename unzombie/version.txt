@@ -1,1 +1,1 @@
-2026-12-25 17:32 UTC buttons near the left edge, change-the-syringe call d21f861
+2026-12-25 17:46 UTC deeper lean by default 69bb849
