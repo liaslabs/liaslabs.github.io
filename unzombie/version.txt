@@ -1,1 +1,1 @@
-2026-12-25 11:01 UTC boot button: one press one kick, radio box off it 3f6876e
+2026-12-25 13:35 UTC level 1: boot button only while it can kick 9d57dbc
