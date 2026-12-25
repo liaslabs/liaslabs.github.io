@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <script>(function () {
   var VER = '0.1.0', LB = 'https://unzombie-lb.liaslabs-games.workers.dev', KEY = 'unzombie.fo', ua = navigator.userAgent || '', t0 = Date.now();
-  var nat = false, st = null, step = 'code', known = false, lab = false, queue = [], errs = 0;
+  var ORDER = ' code setup files build warm last story map cards load play ', nat = false, st = null, step = 'code', known = false, lab = false, queue = [], errs = 0;
   try { nat = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()); } catch (e) { /* the web */ }
   var dev = /[?&]dev\b/.test(location.search) || (!nat && /^(localhost|127\.)/.test(location.hostname));
   var pre = /sdk_gphone|Android SDK built for/.test(ua) ? 'fr_' : 'fo_', ver = VER + (nat ? '' : ' web');
@@ -22,7 +22,8 @@
     var s = (Date.now() - t0) / 1000, b = s < 2 ? '2' : s < 5 ? '5' : s < 10 ? '10' : s < 20 ? '20' : s < 60 ? '60' : s < 300 ? '300' : 'x';
     st.d.push('left'); if (save()) { known = true; count(pre + 'left_' + step + '_' + b); }
   }
-  var api = window.__uzFirst = { tele: false, off: false, hit: hit, at: function (s) { step = s; } }; // tele: the game's own error reports listen; off: the game reloads itself, nobody left
+  var api = window.__uzFirst = { tele: false, off: false, hit: hit, at: function (s) { if (ORDER.indexOf(' ' + s + ' ') > ORDER.indexOf(' ' + step + ' ')) step = s; } }; // (only forward)
+  // tele: the game's own error reports listen; off: the game reloads itself, nobody left
 
   // who is it: a first opening, one counted before that has not come to a level yet, or an install from before this file
   try {
@@ -51,7 +52,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="apple-touch-icon" href="./ui/icon-192.png" />
   <title>Unzombie</title>
-  <script type="module" crossorigin src="./assets/index-CB4GTt3y.js"></script>
+  <script type="module" crossorigin src="./assets/index-BsIGlaRW.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-15P4aIxq.css">
 </head>
 <body>
