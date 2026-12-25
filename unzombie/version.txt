@@ -1,1 +1,1 @@
-2026-12-25 08:32 UTC singers max 3, closing and slow-start causes 41a29da
+2026-12-25 11:01 UTC boot button: one press one kick, radio box off it 3f6876e
