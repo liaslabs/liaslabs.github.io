@@ -1,1 +1,1 @@
-2026-12-25 16:29 UTC preview ?dugme=1 keeps its place in full screen 00be0ca
+2026-12-25 16:48 UTC preview ?dugme=1 stays at the bottom in full screen (v3) b9868cc
