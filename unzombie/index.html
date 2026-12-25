@@ -3,6 +3,47 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <script>(function () {
+  var VER = '0.1.0', LB = 'https://unzombie-lb.liaslabs-games.workers.dev', KEY = 'unzombie.fo', ua = navigator.userAgent || '', t0 = Date.now();
+  var nat = false, st = null, step = 'code', known = false, lab = false, queue = [], errs = 0;
+  try { nat = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()); } catch (e) { /* the web */ }
+  var dev = /[?&]dev\b/.test(location.search) || (!nat && /^(localhost|127\.)/.test(location.hostname));
+  var pre = /sdk_gphone|Android SDK built for/.test(ua) ? 'fr_' : 'fo_', ver = VER + (nat ? '' : ' web');
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); return true; } catch (e) { return false; } }
+  function send(path, body, lost) { // (text/plain: one request, no permission request before it - it still goes as the player leaves)
+    try { fetch(LB + path, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: JSON.stringify(body), keepalive: true })['catch'](function () { if (lost) lost(); }); } catch (e) { if (lost) lost(); }
+  }
+  function flush() { if (!known) return; var q = queue; queue = []; if (!lab && !dev) for (var i = 0; i < q.length; i++) q[i](); }
+  function go() { known = true; flush(); }
+  function count(name) { queue.push(function () { var b = {}; b[name] = 1; send('/ev', { ver: ver, ev: b }, function () { if (st && st.w.length < 12) { st.w.push(name); save(); } }); }); flush(); } // (no network: told at the next start)
+  function hit(name) { if (!st || st.d.indexOf(name) >= 0) return; st.d.push(name); if (save()) count(pre + name); }
+  function left() {
+    if (!st || api.off || st.d.indexOf('left') >= 0) return;
+    var s = (Date.now() - t0) / 1000, b = s < 2 ? '2' : s < 5 ? '5' : s < 10 ? '10' : s < 20 ? '20' : s < 60 ? '60' : s < 300 ? '300' : 'x';
+    st.d.push('left'); if (save()) { known = true; count(pre + 'left_' + step + '_' + b); }
+  }
+  var api = window.__uzFirst = { tele: false, off: false, hit: hit, at: function (s) { step = s; } }; // tele: the game's own error reports listen; off: the game reloads itself, nobody left
+
+  // who is it: a first opening, one counted before that has not come to a level yet, or an install from before this file
+  try {
+    var had = localStorage.getItem(KEY), i, old = false;
+    if (had) { st = had === 'old' ? null : JSON.parse(had); if (st && !(st.d && st.w)) st = null; }
+    else { for (i = 0; i < localStorage.length; i++) if (/^unzombie\./.test(localStorage.key(i) || '')) old = true; if (old) localStorage.setItem(KEY, 'old'); else st = { d: [], w: [] }; }
+  } catch (e) { st = null; }
+  if (st) { var wait = st.w; st.w = []; if (wait.length) { save(); for (var k = 0; k < wait.length; k++) count(wait[k]); } hit('page'); }
+
+  // Google's test phone? The answer takes some milliseconds; without one in 1.2 s the counts go
+  try { var U = nat && window.Capacitor.Plugins && window.Capacitor.Plugins.Uz;
+    if (U && U.testLab) { U.testLab().then(function (r) { lab = !!(r && r.lab); go(); }, go); setTimeout(go, 1200); } else go(); } catch (e) { go(); }
+
+  document.addEventListener('visibilitychange', function () { if (document.hidden) left(); });
+  function told(msg, where) { if (api.tele || errs >= 2 || !msg || /ResizeObserver loop/.test(msg)) return; errs++;
+    var m = /; ([^;)]+) Build\//.exec(ua), w = /Chrome\/(\d+)/.exec(ua), s = step;
+    queue.push(function () { send('/err', { ver: ver, plat: nat ? 'app' : 'web', msg: ('START ' + msg).slice(0, 160), stack: ((m ? m[1] : nat ? '?' : 'web') + ' | step ' + s + ' ' + (Date.now() - t0) + 'ms ' + (w ? 'wv' + w[1] : '') + ' ' + String(where || '').replace(/https?:\/\/[^\/\s]+/g, '')).slice(0, 600) }); }); flush(); }
+  window.addEventListener('error', function (e) { var t = e.target; if (t && t.tagName === 'SCRIPT') told('the code could not be read', t.src); else if (e.message) told(e.message, (e.filename || '') + ':' + (e.lineno || 0)); }, true);
+  window.addEventListener('unhandledrejection', function (e) { var r = e.reason; told('promise: ' + ((r && r.message) || r), r && r.stack); });
+})();
+</script>
   <meta name="theme-color" content="#0b0f1a" />
   <link rel="manifest" href="./manifest.webmanifest" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -10,7 +51,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="apple-touch-icon" href="./ui/icon-192.png" />
   <title>Unzombie</title>
-  <script type="module" crossorigin src="./assets/index-CH_a9BY5.js"></script>
+  <script type="module" crossorigin src="./assets/index-CB4GTt3y.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-15P4aIxq.css">
 </head>
 <body>
