@@ -1,1 +1,1 @@
-2026-12-26 07:56 UTC faster first opening, bigger icons beside the map 0630777
+2026-12-26 08:41 UTC helpers sold in a level: badge fixed, no sale without a target 6ccb411
