@@ -31,12 +31,13 @@
     en: ['Your phone needs an update to run the game.', 'Tap Update, update it on Google Play, then open the game again.', 'Update'],
     de: ['Dein Handy braucht ein Update, damit das Spiel läuft.', 'Tippe auf Aktualisieren, aktualisiere bei Google Play und öffne das Spiel erneut.', 'Aktualisieren'],
     es: ['Tu teléfono necesita una actualización para poder jugar.', 'Toca Actualizar, actualiza en Google Play y vuelve a abrir el juego.', 'Actualizar'],
-    fr: ["Ton téléphone a besoin d'une mise à jour pour lancer le jeu.", 'Touche Mettre à jour, mets à jour sur Google Play, puis rouvre le jeu.', 'Mettre à jour'],
+    fr: ["Ton téléphone a besoin d’une mise à jour pour lancer le jeu.", 'Touche Mettre à jour, mets à jour sur Google Play, puis rouvre le jeu.', 'Mettre à jour'],
     pt: ['Seu celular precisa de uma atualização para rodar o jogo.', 'Toque em Atualizar, atualize no Google Play e abra o jogo de novo.', 'Atualizar'],
     id: ['Ponselmu perlu pembaruan agar game bisa berjalan.', 'Ketuk Perbarui, perbarui di Google Play, lalu buka game lagi.', 'Perbarui'],
     ja: ['ゲームを動かすには、スマホの更新が必要です。', '「更新する」をタップして Google Play で更新し、もう一度ゲームを開いてください。', '更新する'],
-    ru: ['Чтобы игра работала, телефону нужно обновление.', 'Нажмите «Обновить», обновите в Google Play и снова откройте игру.', 'Обновить'],
-    ar: ['يحتاج هاتفك إلى تحديث لتشغيل اللعبة.', 'اضغط تحديث، وحدّثه من Google Play، ثم افتح اللعبة مرة أخرى.', 'تحديث']
+    ru: ['Чтобы игра работала, телефону нужно обновление.', 'Нажми «Обновить», установи обновление в Google Play и снова открой игру.', 'Обновить'],
+    ar: ['يحتاج هاتفك إلى تحديث لتشغيل اللعبة.', 'اضغط "تحديث"، وحدّثه من Google Play، ثم افتح اللعبة مرة أخرى.', 'تحديث'],
+    hi: ['गेम चलाने के लिए आपके फ़ोन को एक अपडेट चाहिए।', '"अपडेट करें" पर टैप करके Google Play से अपडेट करें, फिर गेम दोबारा खोलें।', 'अपडेट करें']
   };
   var saved = null; try { saved = localStorage.getItem('unzombie.lang'); } catch (e) {}
   var code = (saved || navigator.language || 'en').slice(0, 2).toLowerCase(), t = L[code] || L.en;
