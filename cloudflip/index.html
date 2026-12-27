@@ -11,11 +11,11 @@
     <link rel="apple-touch-icon" href="./icon-192.png" />
     <link rel="preload" as="image" href="./splash-stand.webp" />
     <link rel="preload" as="image" href="./splash-tuck.webp" />
-    <title>Cloudflip: Sky Obby Parkour</title>
+    <title>Hopobi: Jump &amp; Flip</title>
     <meta name="description" content="Flip, climb and race the Daily Climb: a 3D sky obby parkour game in your browser." />
-    <meta property="og:title" content="Cloudflip: Sky Obby Parkour" />
+    <meta property="og:title" content="Hopobi: Jump &amp; Flip" />
     <meta property="og:description" content="Can you beat my time? Same course for everyone today." />
-    <meta property="og:image" content="https://liaslabs.github.io/cloudflip/og-card.jpg?v=2" />
+    <meta property="og:image" content="https://liaslabs.github.io/cloudflip/og-card.jpg?v=4" />
     <meta property="og:image:width" content="1024" />
     <meta property="og:image:height" content="500" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -46,9 +46,15 @@
       @keyframes btuck { 0%, 59.9%, 80.1%, 100% { opacity: 0; } 60%, 80% { opacity: 1; } }
       @keyframes bshade { 0%, 44%, 92%, 100% { transform: scaleX(1); opacity: 1; } 68% { transform: scaleX(.55); opacity: .5; } }
       @media (prefers-reduced-motion: reduce) { #boot .sp, #boot .sp i, #boot .hero::after { animation: none; } }
-      #boot .lg { display: flex; align-items: baseline; gap: 10px; transform: rotate(-4deg); }
-      #boot .lg b { font-weight: 400; font-size: 64px; line-height: 1; -webkit-text-stroke: 9px #1b2350; paint-order: stroke fill; text-shadow: 0 5px 0 #0b1238; }
-      #boot .lg .f { color: #ffc21a; font-size: 78px; }
+      #boot .lg { display: flex; align-items: baseline; gap: 3px; transform: rotate(-4deg); }
+      #boot .lg b { position: relative; font-weight: 400; font-size: 78px; line-height: 1; -webkit-text-stroke: 9px #1b2350; paint-order: stroke fill; text-shadow: 0 5px 0 #0b1238; }
+      /* One word: every letter has its own colour, so no part of the name stands out as a word of its own */
+      #boot .lg b:nth-child(1) { color: #ff4f7c; rotate: -6deg; }
+      #boot .lg b:nth-child(2) { color: #ffc21a; rotate: 4deg; top: -6px; }
+      #boot .lg b:nth-child(3) { color: #5bd846; rotate: -4deg; top: 3px; }
+      #boot .lg b:nth-child(4) { color: #8fdcff; rotate: 5deg; top: -5px; }
+      #boot .lg b:nth-child(5) { color: #a86bff; rotate: -4deg; top: 4px; }
+      #boot .lg b:nth-child(6) { color: #ff7ab8; rotate: 5deg; top: -4px; }
       #boot .bar { width: 150px; height: 10px; border-radius: 6px; background: rgba(27,35,80,.35); overflow: hidden; }
       #boot .bar i { display: block; width: 40%; height: 100%; border-radius: 6px; background: #fff; animation: bslide 1.1s ease-in-out infinite; }
       @keyframes bslide { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
@@ -56,16 +62,16 @@
       #boot .late button { border: 4px solid #fff; border-radius: 16px; padding: 6px 22px; font: 900 20px system-ui, sans-serif; color: #fff; background: linear-gradient(#3fe07a, #1fa85a); box-shadow: 0 5px 0 #137a3f; cursor: pointer; }
       #boot.stuck .late { display: flex; }
       #boot.stuck .bar { display: none; }
-      @media (max-height: 340px) { #boot { gap: 10px; } #boot .hero { width: 96px; height: 96px; } #boot .lg b { font-size: 46px; } #boot .lg .f { font-size: 56px; } }
+      @media (max-height: 340px) { #boot { gap: 10px; } #boot .hero { width: 96px; height: 96px; } #boot .lg b { font-size: 56px; } }
     </style>
-    <script type="module" crossorigin src="./assets/index-CGtjX3-J.js"></script>
+    <script type="module" crossorigin src="./assets/index-2Uqu1KzF.js"></script>
   </head>
   <body>
     <div id="boot">
       <i class="cl" style="width: 110px; height: 32px; top: 7%; animation-delay: -3s"></i>
       <i class="cl" style="width: 84px; height: 26px; top: 88%; animation-delay: -8s; animation-duration: 13s"></i>
       <div class="hero"><div class="sp"><i class="s"></i><i class="t"></i></div></div>
-      <div class="lg" aria-label="Cloudflip"><b>CLOUD</b><b class="f">FLIP</b></div>
+      <div class="lg" aria-label="Hopobi"><b>H</b><b>O</b><b>P</b><b>O</b><b>B</b><b>I</b></div>
       <div class="bar"><i></i></div>
       <div class="late"><span></span><button type="button"></button></div>
     </div>
