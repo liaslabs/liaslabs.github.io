@@ -1,1 +1,1 @@
-2026-12-28 20:18 UTC a compiled GPU program stays 9cdc717
+2026-12-29 06:59 UTC the game waits in an upright window 51b6eaf
