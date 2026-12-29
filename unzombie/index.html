@@ -3,6 +3,39 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0f1a" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="apple-touch-icon" href="./ui/icon-192.png" />
+  <title>Unzombie</title>
+  <script>(function () {
+  var nat = false, touch = false, d = document, w = window;
+  try { nat = !!(w.Capacitor && w.Capacitor.isNativePlatform && w.Capacitor.isNativePlatform()); touch = w.matchMedia('(pointer: coarse)').matches; } catch (e) { return; }
+  if (nat || !touch || w.top !== w.self || (w.innerHeight || screen.height) <= (w.innerWidth || screen.width)) return;
+  d.write('<plaintext style="display:none">'); // (the rest of the page is only text now: neither the styles nor the game start here)
+  var st = d.createElement('style'), f = d.createElement('iframe'), at = '', lastW = 0;
+  st.textContent = 'html, body { margin: 0; height: 100%; overflow: hidden; background: #0b0f1a; overscroll-behavior: none; touch-action: none } #wide { position: fixed; left: 0; top: 0; border: 0; transform-origin: 0 0; background: #0b0f1a }' +
+    ' #wide-cut { position: fixed; visibility: hidden; padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px) }';
+  var cut = d.createElement('div'); cut.id = 'wide-cut';
+  f.id = 'wide'; f.title = 'Unzombie'; f.setAttribute('allow', 'fullscreen; autoplay; screen-wake-lock; web-share; clipboard-write');
+  f.src = location.pathname + (location.search ? location.search + '&' : '?') + 'wide=1' + location.hash; // (a page may not hold a frame of its very own address)
+  function typing() { try { return /^(INPUT|TEXTAREA)$/.test(f.contentDocument.activeElement.tagName); } catch (e) { return false; } }
+  function fit() {
+    var W = w.innerWidth, H = w.innerHeight, up = H > W; if (!W || !H) return;
+    if (W === lastW && typing()) return; // (only the keyboard came or went)
+    lastW = W;
+    var k = W + 'x' + H; if (k !== at) { at = k; f.style.width = (up ? H : W) + 'px'; f.style.height = (up ? W : H) + 'px'; f.style.transform = up ? 'translateX(' + W + 'px) rotate(90deg)' : 'none'; }
+    // the camera's cutout: a frame is not told of it, so the page hands it on (turned with the picture)
+    try { var c = getComputedStyle(cut), t = c.paddingTop, r = c.paddingRight, b = c.paddingBottom, l = c.paddingLeft, s = f.contentDocument.documentElement.style;
+      s.setProperty('--sal', up ? t : l); s.setProperty('--sat', up ? r : t); s.setProperty('--sar', up ? b : r); s.setProperty('--sab', up ? l : b); f.contentDocument.documentElement.classList.toggle('turned', up); } catch (e) { /* not there yet */ }
+  }
+  function soon() { fit(); setTimeout(fit, 350); }
+  w.addEventListener('resize', soon); w.addEventListener('orientationchange', soon); f.addEventListener('load', function () { fit(); f.focus(); });
+  d.head.appendChild(st); fit(); d.documentElement.appendChild(cut); d.documentElement.appendChild(f);
+})();
+</script>
   <script>(function () {
   var VER = '0.1.0', LB = 'https://unzombie-lb.liaslabs-games.workers.dev', KEY = 'unzombie.fo', ua = navigator.userAgent || '', t0 = Date.now();
   var ORDER = ' code setup files build warm last story map cards load play ', nat = false, st = null, step = 'code', known = false, lab = false, queue = [], errs = 0;
@@ -45,15 +78,8 @@
   window.addEventListener('unhandledrejection', function (e) { var r = e.reason; told('promise: ' + ((r && r.message) || r), r && r.stack); });
 })();
 </script>
-  <meta name="theme-color" content="#0b0f1a" />
-  <link rel="manifest" href="./manifest.webmanifest" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <link rel="apple-touch-icon" href="./ui/icon-192.png" />
-  <title>Unzombie</title>
-  <script type="module" crossorigin src="./assets/index-Dwo8jVQJ.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BUhIdYJD.css">
+  <script type="module" crossorigin src="./assets/index-B93oObmQ.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-xAcLUyak.css">
 </head>
 <body>
   <canvas id="game"></canvas>
