@@ -1,1 +1,1 @@
-2027-01-01 13:56 UTC lighter on weak phones, map opens faster df2bc8a
+2027-01-01 19:29 UTC shop rewards fly, new cure squad screens, shield cure fixed d493372
