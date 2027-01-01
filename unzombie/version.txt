@@ -1,1 +1,1 @@
-2027-01-01 11:40 UTC opening cover without the fade 704e219
+2027-01-01 13:56 UTC lighter on weak phones, map opens faster df2bc8a
